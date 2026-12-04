@@ -21,8 +21,9 @@ The tools that do this are powerful but built for people who already know what a
 |---|---|
 | 🔍 **Finds your games** | Reads every Steam library on the PC, including extra drives. Handles Unity games that keep Steamworks in `Game_Data\Plugins\x86_64`. |
 | ⚡ **One click install** | Backs up the real `steam_api64.dll` as `steam_api64_o.dll`, drops [SmokeAPI](https://github.com/acidicoala/SmokeAPI) in its place, writes a config that reports every DLC as owned. |
-| ↩️ **Clean uninstall** | Deletes the proxy, restores your original DLL byte-for-byte, removes the config. |
-| 🛡️ **Won't break a running game** | Refuses to touch a game while its process is open. |
+| ↩️ **Clean uninstall** | Deletes the proxy, restores your original DLL byte-for-byte, removes the config. If the file is not Creamy's, it leaves it alone. |
+| 💾 **Backups** | **Backups** keeps timestamped copies of the original DLL in `ProgramData\Creamy\Backups`. Restore one at any time, even if the game folder copy is gone. |
+| 🛡️ **Won't break a running game** | Refuses to touch a game while *that* game is open, and tells you which process to close. Other games can stay open. |
 | 🔎 **Filter** | `Ctrl+F` to search, `F5` to rescan. Installed games are highlighted green. |
 | 📦 **Nothing to install** | The release build is a single self-contained `.exe`. No .NET runtime, no installer. |
 
@@ -35,6 +36,10 @@ The tools that do this are powerful but built for people who already know what a
 5. Launch the game.
 
 To undo: select the game again and click **Uninstall selected**.
+
+Want extra safety? Select the game and click **Backups → Create backup** before installing. Creamy stores a copy of the original DLL under `C:\ProgramData\Creamy\Backups\<app id>\`, outside the game folder, so a Steam update or an accidental delete can't take it with it. **Restore selected** puts that copy back and removes the unlocker.
+
+![Backups window](docs/backups.png)
 
 > If your games live under `Program Files`, Creamy will ask to restart itself as administrator — that's expected, Windows blocks writes there otherwise.
 
@@ -68,6 +73,9 @@ your game folder
 ├── steam_api64.dll      ← SmokeAPI proxy (this is what the game loads)
 ├── steam_api64_o.dll    ← your original DLL, renamed and kept safe
 └── SmokeAPI.config.json ← "everything is owned" config
+
+C:\ProgramData\Creamy\Backups\<app id>\
+└── steam_api64_YYYYMMDD-HHMMSS.dll  ← optional extra copy, made by the Backups button
 ```
 
 SmokeAPI loads the original DLL and answers Steam's ownership questions itself. Nothing is downloaded, and no DLC files are installed — this only changes what the game is told you own. If a game doesn't ship its DLC files, they still won't be there.
@@ -123,3 +131,5 @@ GPL-3.0. See [LICENSE](LICENSE). Creamy is distributed under the same license as
 4. Abra o jogo.
 
 Para desfazer, selecione o jogo e clique em **Uninstall selected**. Use apenas em jogos offline / single-player — nunca em jogos com anti-cheat ou multiplayer.
+
+**Backups:** selecione o jogo e clique em **Backups → Create backup** para guardar uma cópia do DLL original em `C:\ProgramData\Creamy\Backups\`. **Restore selected** devolve essa cópia e remove o unlocker.

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 — 2026-12-04
+
+### Added
+
+- **Backups window** for the selected game: timestamped copies of the original Steamworks DLL stored in `C:\ProgramData\Creamy\Backups\<app id>\`, with **Create**, **Restore** and **Delete**. Restoring puts the original back and removes the unlocker.
+
+### Fixed
+
+- **Uninstall could delete the game's real `steam_api64.dll`.** It now only removes a file it can identify as Creamy's own proxy, and refuses to delete anything when no original copy exists. This affected games that had never been modified (for example Beat Saber with a pre-existing `SmokeAPI.config.json.bak`).
+- **The running-game check blocked installs for unrelated processes.** Any process sharing an executable name with the game (a launcher, another game's `Game.exe`) counted as "the game is running". Detection now matches the process path inside the game folder first and only falls back to the name when the path can't be read.
+- The warning now names the process and PID to close, and states that other games can stay open.
+- **Uninstall selected** on games without the unlocker now says so instead of silently reporting success.
+
 ## 1.0.0 — 2026-12-04
 
 First release.

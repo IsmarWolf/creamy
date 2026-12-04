@@ -11,6 +11,7 @@ internal sealed class MainForm : Form
     private readonly Button _installButton = new();
     private readonly Button _uninstallButton = new();
     private readonly Button _folderButton = new();
+    private readonly Button _backupButton = new();
     private readonly Label _status = new();
     private List<GameEntry> _allGames = [];
     private bool _busy;
@@ -176,6 +177,9 @@ internal sealed class MainForm : Form
         ConfigureButton(_folderButton, "Open folder", false);
         _folderButton.Click += (_, _) => OpenFolder();
 
+        ConfigureButton(_backupButton, "Backups", false);
+        _backupButton.Click += (_, _) => OpenBackups();
+
         ConfigureButton(_refreshButton, "Refresh", false);
         _refreshButton.Click += async (_, _) => await RefreshAsync();
 
@@ -189,6 +193,7 @@ internal sealed class MainForm : Form
         };
         actions.Controls.Add(_installButton);
         actions.Controls.Add(_uninstallButton);
+        actions.Controls.Add(_backupButton);
         actions.Controls.Add(_folderButton);
         actions.Controls.Add(_refreshButton);
 
@@ -296,7 +301,8 @@ internal sealed class MainForm : Form
         {
             MessageBox.Show(this,
                 "Close these games before installing:" + Environment.NewLine + Environment.NewLine +
-                string.Join(Environment.NewLine, running),
+                string.Join(Environment.NewLine, running) +
+                $"{Environment.NewLine}{Environment.NewLine}Other games can stay open - only the game being modified matters.",
                 "Creamy", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
@@ -321,21 +327,52 @@ internal sealed class MainForm : Form
             return;
         }
 
-        List<string> running = await RunningGamesAsync(targets);
+        List<GameEntry> installed = targets.Where(game => game.Installed).ToList();
+        if (installed.Count == 0)
+        {
+            MessageBox.Show(this,
+                targets.Count == 1
+                    ? "This game does not have the unlocker installed, so there is nothing to revert."
+                    : "None of the selected games have the unlocker installed.",
+                "Creamy", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        List<string> running = await RunningGamesAsync(installed);
         if (running.Count > 0)
         {
             MessageBox.Show(this,
                 "Close these games before uninstalling:" + Environment.NewLine + Environment.NewLine +
-                string.Join(Environment.NewLine, running),
+                string.Join(Environment.NewLine, running) +
+                $"{Environment.NewLine}{Environment.NewLine}Other games can stay open - only the game being modified matters.",
                 "Creamy", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
 
-        await ApplyAsync(targets, Unlocker.Uninstall, "Reverted");
+        await ApplyAsync(installed, Unlocker.Uninstall, "Reverted");
     }
 
     private static Task<List<string>> RunningGamesAsync(List<GameEntry> targets)
-        => Task.Run(() => targets.Where(GameProcess.IsRunning).Select(game => game.Name).ToList());
+        => Task.Run(() => targets
+            .Select(game => (game, detail: GameProcess.Describe(game)))
+            .Where(pair => pair.detail is not null)
+            .Select(pair => $"{pair.game.Name} - {pair.detail}")
+            .ToList());
+
+    private void OpenBackups()
+    {
+        List<GameEntry> selected = SelectedGames();
+        if (selected.Count != 1)
+        {
+            MessageBox.Show(this, "Select exactly one game to manage its backups.", "Creamy",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        using BackupForm form = new(selected[0]);
+        if (form.ShowDialog(this) == DialogResult.OK)
+            _ = RefreshAsync();
+    }
 
     private async Task ApplyAsync(List<GameEntry> targets, Action<string, bool> action, string verb)
     {

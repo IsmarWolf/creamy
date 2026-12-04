@@ -8,7 +8,19 @@ namespace Creamy;
 /// </summary>
 internal static class GameProcess
 {
-    public static bool IsRunning(GameEntry game)
+    // These run alongside a game but never hold the Steamworks DLL open.
+    private static readonly HashSet<string> IgnoredNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "UnityCrashHandler64", "UnityCrashHandler32", "CrashReportClient",
+        "CrashpadHandler", "WerFault", "dxsetup", "vcredist_x64", "vcredist_x86"
+    };
+
+    /// <summary>
+    /// Returns a description such as "Cult Of The Lamb.exe (PID 4242)" when the game is
+    /// running, or null when it is not. Only this game is considered - other games may
+    /// stay open.
+    /// </summary>
+    public static string? Describe(GameEntry game)
     {
         string root = game.InstallDir.TrimEnd('\\') + "\\";
 
@@ -20,23 +32,25 @@ internal static class GameProcess
         }
         catch
         {
-            // Unreadable folder: fall back to the path check below.
+            // Unreadable folder: the path check below still works for readable processes.
         }
 
         foreach (Process process in Process.GetProcesses())
         {
             try
             {
-                if (executableNames.Contains(process.ProcessName))
-                    return true;
-
                 string? path = process.MainModule?.FileName;
+
+                // A readable path is authoritative: same name elsewhere is a different program.
                 if (path is not null && path.StartsWith(root, StringComparison.OrdinalIgnoreCase))
-                    return true;
+                    return $"{process.ProcessName}.exe (PID {process.Id})";
             }
             catch
             {
-                // Access denied on system processes; irrelevant here.
+                // Elevated process we cannot inspect: fall back to the executable name,
+                // which is the only signal left in that case.
+                if (executableNames.Contains(process.ProcessName) && !IgnoredNames.Contains(process.ProcessName))
+                    return $"{process.ProcessName}.exe (PID {process.Id})";
             }
             finally
             {
@@ -44,6 +58,6 @@ internal static class GameProcess
             }
         }
 
-        return false;
+        return null;
     }
 }

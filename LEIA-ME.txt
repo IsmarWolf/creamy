@@ -1,0 +1,63 @@
+CREAMY v1.1.0
+=============
+
+Um instalador de DLC para jogos Steam offline. Dois cliques, nada mais.
+A DLC unlocker for offline Steam games. Two clicks, nothing else.
+
+COMO USAR / HOW TO USE
+----------------------
+1. Clique duas vezes em Creamy.exe.
+   Double-click Creamy.exe.
+
+2. Se o Windows mostrar um aviso azul (SmartScreen), clique em
+   "Mais informacoes" e depois em "Executar assim mesmo".
+   If Windows shows a blue SmartScreen warning, click "More info"
+   and then "Run anyway". The file is unsigned, that is all it means.
+
+3. Escolha o jogo na lista.
+   Pick your game in the list.
+
+4. Clique em "Install selected" e confirme.
+   Click "Install selected" and confirm.
+
+5. Abra o jogo.
+   Launch the game.
+
+Para desfazer: selecione o jogo e clique em "Uninstall selected".
+To undo: select the game and click "Uninstall selected".
+
+BACKUP (OPCIONAL / OPTIONAL)
+----------------------------
+Selecione o jogo e clique em "Backups" -> "Create backup" para guardar
+uma copia do arquivo original. "Restore selected" devolve essa copia.
+Select the game, click "Backups" -> "Create backup" to store a copy of
+the original file. "Restore selected" puts it back.
+
+As copias ficam em C:\ProgramData\Creamy\Backups\
+Copies are stored in C:\ProgramData\Creamy\Backups\
+
+REGRAS / RULES
+--------------
+- Somente jogos offline / single-player.
+  Offline single-player games only.
+- NUNCA use em jogos com anti-cheat (VAC, EAC, BattlEye) ou multiplayer.
+  NEVER use on games with anti-cheat (VAC, EAC, BattlEye) or multiplayer.
+- Atualizacoes da Steam sobrescrevem o arquivo. Clique em Install de novo.
+  Steam updates overwrite the file. Just click Install again.
+
+Feche apenas o jogo que vai ser modificado. Outros jogos podem ficar abertos.
+Close only the game being modified. Other games can stay open.
+
+Nada e baixado: o Creamy apenas troca um arquivo do jogo e cria um
+arquivo de configuracao. Nenhuma DLC e instalada.
+Nothing is downloaded: Creamy only swaps one game file and writes a
+config file. No DLC content is installed.
+
+Requisitos: Windows 10/11 x64. Nada para instalar.
+Requirements: Windows 10/11 x64. Nothing to install.
+
+Codigo e creditos / Source and credits:
+https://github.com/IsmarWolf/creamy
+
+Obrigado a ubden (CreamApi-CreamInstaller) e acidicoala (SmokeAPI).
+Thanks to ubden (CreamApi-CreamInstaller) and acidicoala (SmokeAPI).
