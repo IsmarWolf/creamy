@@ -38,6 +38,29 @@ To undo: select the game again and click **Uninstall selected**.
 
 > If your games live under `Program Files`, Creamy will ask to restart itself as administrator — that's expected, Windows blocks writes there otherwise.
 
+## If your browser or antivirus blocks it
+
+**It's a false positive.** Creamy is unsigned (no code-signing certificate), so it has no reputation, and it carries SmokeAPI inside — engines that label DLC unlockers as `HackTool`/`PUA` flag anything containing one. Single-file .NET bundles also look like packers to heuristics.
+
+Pick a different download from the release, in this order:
+
+| File | Needs | Why it helps |
+|---|---|---|
+| `Creamy-requires-dotnet.exe` | .NET 9 Desktop Runtime | 7.6 MB, no bundled runtime to hide |
+| `Creamy-portable-win-x64.zip` | nothing | plain folder, no single-file packing at all |
+
+Also worth trying: download with Edge/Chrome/Firefox instead of Opera, and turn off Opera's *Block dangerous downloads* just for this file.
+
+Then verify the bytes:
+
+```powershell
+Get-FileHash .\Creamy.exe -Algorithm SHA256
+# compare with SHA256SUMS.txt from the same release
+```
+
+If you trust it, `More info → Run anyway` on the SmartScreen prompt, or add a Defender exclusion for the folder. Please report the false positive to [Microsoft](https://www.microsoft.com/en-us/wdsi/filesubmission) and [Google Safe Browsing](https://safebrowsing.google.com/safebrowsing/report_error/) — that's what gets the blocklists fixed.
+
+
 ## How it works
 
 ```
