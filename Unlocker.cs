@@ -1,0 +1,100 @@
+using System.Reflection;
+using System.Text;
+
+namespace Creamy;
+
+/// <summary>
+/// Copies SmokeAPI over the game's Steamworks DLL (keeping the original as *_o.dll)
+/// and writes a config that reports every app/DLC as owned.
+/// </summary>
+internal static class Unlocker
+{
+    public const string ConfigFileName = "SmokeAPI.config.json";
+
+    // Same defaults CreamInstaller writes: everything unlocked, no per-DLC entries needed.
+    private const string ConfigJson =
+        """
+        {
+          "$version": 4,
+          "logging": false,
+          "log_steam_http": false,
+          "default_app_status": "unlocked",
+          "override_app_status": {},
+          "override_dlc_status": {},
+          "auto_inject_inventory": true,
+          "extra_inventory_items": [],
+          "extra_dlcs": {}
+        }
+        """;
+
+    private static readonly Lazy<byte[]> Payload64 = new(() => Load("steam_api64.dll"));
+    private static readonly Lazy<byte[]> Payload32 = new(() => Load("steam_api.dll"));
+
+    private static readonly string[] OwnedFiles =
+    [
+        ConfigFileName,
+        "SmokeAPI.json",
+        "SmokeAPI.log",
+        "SmokeAPI.log.log",
+        "SmokeAPI.cache.json"
+    ];
+
+    public static bool IsInstalled(string directory, bool is64)
+    {
+        string dll = DllPath(directory, is64);
+        string backup = BackupPath(directory, is64);
+        return File.Exists(backup) && File.Exists(dll) && new FileInfo(dll).Length == Payload(is64).Length;
+    }
+
+    public static void Install(string directory, bool is64)
+    {
+        string dll = DllPath(directory, is64);
+        string backup = BackupPath(directory, is64);
+        byte[] payload = Payload(is64);
+
+        // Keep the original once; never overwrite an existing backup.
+        if (File.Exists(dll) && !File.Exists(backup) && new FileInfo(dll).Length != payload.Length)
+            File.Move(dll, backup);
+
+        File.WriteAllBytes(dll, payload);
+        File.WriteAllText(Path.Combine(directory, ConfigFileName), ConfigJson, new UTF8Encoding(false));
+    }
+
+    public static void Uninstall(string directory, bool is64)
+    {
+        string dll = DllPath(directory, is64);
+        string backup = BackupPath(directory, is64);
+
+        if (File.Exists(dll))
+            File.Delete(dll);
+        if (File.Exists(backup))
+            File.Move(backup, dll);
+
+        foreach (string name in OwnedFiles)
+        {
+            string path = Path.Combine(directory, name);
+            if (File.Exists(path))
+                File.Delete(path);
+        }
+    }
+
+    private static string DllPath(string directory, bool is64)
+        => Path.Combine(directory, is64 ? "steam_api64.dll" : "steam_api.dll");
+
+    private static string BackupPath(string directory, bool is64)
+        => Path.Combine(directory, is64 ? "steam_api64_o.dll" : "steam_api_o.dll");
+
+    private static byte[] Payload(bool is64) => is64 ? Payload64.Value : Payload32.Value;
+
+    private static byte[] Load(string fileName)
+    {
+        Assembly assembly = Assembly.GetExecutingAssembly();
+        string name = assembly.GetManifestResourceNames()
+                          .FirstOrDefault(n => n.EndsWith(fileName, StringComparison.OrdinalIgnoreCase))
+                      ?? throw new InvalidOperationException($"{fileName} is missing from this build.");
+        using Stream stream = assembly.GetManifestResourceStream(name)!;
+        using MemoryStream buffer = new();
+        stream.CopyTo(buffer);
+        return buffer.ToArray();
+    }
+}

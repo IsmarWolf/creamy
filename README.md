@@ -1,0 +1,101 @@
+# 🍦 Creamy
+
+**A two-click DLC unlocker for offline Steam games.** No terminal, no config files, no setup — open it, pick a game, click **Install**.
+
+[![Download](https://img.shields.io/badge/⬇%20Download-Latest%20Release-ff5a3c?style=for-the-badge)](https://github.com/IsmarWolf/creamy/releases/latest)
+[![.NET](https://img.shields.io/badge/.NET-9.0-512BD4?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com/)
+[![License](https://img.shields.io/badge/License-GPL%20v3-blue?style=for-the-badge)](LICENSE)
+
+![Creamy screenshot](docs/screenshot.png)
+
+---
+
+## Why
+
+The tools that do this are powerful but built for people who already know what a proxy DLL is. Creamy is the opposite: it scans your Steam libraries, lists only the games it can actually help with, and swaps the files for you. It also tells you what it did, and puts everything back when you click **Uninstall**.
+
+## What it does
+
+| | |
+|---|---|
+| 🔍 **Finds your games** | Reads every Steam library on the PC, including extra drives. Handles Unity games that keep Steamworks in `Game_Data\Plugins\x86_64`. |
+| ⚡ **One click install** | Backs up the real `steam_api64.dll` as `steam_api64_o.dll`, drops [SmokeAPI](https://github.com/acidicoala/SmokeAPI) in its place, writes a config that reports every DLC as owned. |
+| ↩️ **Clean uninstall** | Deletes the proxy, restores your original DLL byte-for-byte, removes the config. |
+| 🛡️ **Won't break a running game** | Refuses to touch a game while its process is open. |
+| 🔎 **Filter** | `Ctrl+F` to search, `F5` to rescan. Installed games are highlighted green. |
+| 📦 **Nothing to install** | The release build is a single self-contained `.exe`. No .NET runtime, no installer. |
+
+## How to use
+
+1. Download `Creamy.exe` from the [latest release](https://github.com/IsmarWolf/creamy/releases/latest).
+2. Double-click it. Windows may show a SmartScreen warning because the file is unsigned — choose **More info → Run anyway**.
+3. Select your game in the list.
+4. Click **Install selected** and confirm.
+5. Launch the game.
+
+To undo: select the game again and click **Uninstall selected**.
+
+> If your games live under `Program Files`, Creamy will ask to restart itself as administrator — that's expected, Windows blocks writes there otherwise.
+
+## How it works
+
+```
+your game folder
+├── steam_api64.dll      ← SmokeAPI proxy (this is what the game loads)
+├── steam_api64_o.dll    ← your original DLL, renamed and kept safe
+└── SmokeAPI.config.json ← "everything is owned" config
+```
+
+SmokeAPI loads the original DLL and answers Steam's ownership questions itself. Nothing is downloaded, and no DLC files are installed — this only changes what the game is told you own. If a game doesn't ship its DLC files, they still won't be there.
+
+## Safety rules
+
+- ✅ **Offline single-player games.** That's the whole point.
+- ❌ **Never** on games with VAC, EAC or BattlEye.
+- ❌ **Never** on online multiplayer games.
+- ⚠️ Steam updates overwrite `steam_api64.dll` — just click **Install** again.
+- ⚠️ This is not a guarantee. Community experience says unlockers don't trigger VAC in single-player, but that's observation, not a contract with Valve. Don't use it on an account you can't lose.
+
+## Build from source
+
+Requires the [.NET 9 SDK](https://dotnet.microsoft.com/download).
+
+```bash
+git clone https://github.com/IsmarWolf/creamy.git
+cd creamy
+dotnet build -c Release
+dotnet run
+```
+
+Single-file build for sharing:
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true \
+  -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true \
+  -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+```
+
+## Credits
+
+Creamy is only a friendly front-end. The hard parts belong to other people:
+
+- **[ubden](https://github.com/ubden) — [CreamApi-CreamInstaller](https://github.com/ubden/CreamApi-CreamInstaller)** (GPL-3.0): the original automatic DLC unlocker installer, and the reference for how to detect Steam libraries, locate the Steamworks DLL and generate the config. Creamy would not exist without it. Thank you.
+- **[acidicoala](https://github.com/acidicoala) — [SmokeAPI](https://github.com/acidicoala/SmokeAPI)** (Unlicense): the actual unlocker that ships inside Creamy. Thank you for keeping it open.
+- Everyone in the modding community who documented which proxy DLL works for which game.
+
+Creamy is not affiliated with Valve, Steam, ubden or acidicoala.
+
+## License
+
+GPL-3.0. See [LICENSE](LICENSE). Creamy is distributed under the same license as the project it was inspired by, and it embeds SmokeAPI, which is public domain (Unlicense).
+
+---
+
+### 🇧🇷 Português
+
+1. Baixe o `Creamy.exe` na [última release](https://github.com/IsmarWolf/creamy/releases/latest).
+2. Clique duas vezes. Se o Windows reclamar, escolha **Mais informações → Executar assim mesmo**.
+3. Selecione o jogo, clique em **Install selected** e confirme.
+4. Abra o jogo.
+
+Para desfazer, selecione o jogo e clique em **Uninstall selected**. Use apenas em jogos offline / single-player — nunca em jogos com anti-cheat ou multiplayer.
