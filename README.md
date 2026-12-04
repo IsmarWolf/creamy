@@ -3,6 +3,7 @@
 **A two-click DLC unlocker for offline Steam games.** No terminal, no config files, no setup — open it, pick a game, click **Install**.
 
 [![Download](https://img.shields.io/badge/⬇%20Download-Latest%20Release-ff5a3c?style=for-the-badge)](https://github.com/IsmarWolf/creamy/releases/latest)
+[![Build](https://github.com/IsmarWolf/creamy/actions/workflows/build.yml/badge.svg)](https://github.com/IsmarWolf/creamy/actions/workflows/build.yml)
 [![.NET](https://img.shields.io/badge/.NET-9.0-512BD4?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com/)
 [![License](https://img.shields.io/badge/License-GPL%20v3-blue?style=for-the-badge)](LICENSE)
 
