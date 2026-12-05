@@ -23,6 +23,7 @@ The tools that do this are powerful but built for people who already know what a
 | ⚡ **One click install** | Backs up the real `steam_api64.dll` as `steam_api64_o.dll`, drops [SmokeAPI](https://github.com/acidicoala/SmokeAPI) in its place, writes a config that reports every DLC as owned. |
 | ↩️ **Clean uninstall** | Deletes the proxy, restores your original DLL byte-for-byte, removes the config. If the file is not Creamy's, it leaves it alone. |
 | 💾 **Backups** | **Backups** keeps timestamped copies of the original DLL in `ProgramData\Creamy\Backups`. Restore one at any time, even if the game folder copy is gone. |
+| ❓ **DLC files help** | Select a game and click **DLC files** to see why a DLC can show as owned but have no content, with the SteamDB and Steam console links for that game. |
 | 🛡️ **Won't break a running game** | Refuses to touch a game while *that* game is open, and tells you which process to close. Other games can stay open. |
 | 🔎 **Filter** | `Ctrl+F` to search, `F5` to rescan. Installed games are highlighted green. |
 | 📦 **Nothing to install** | The release build is a single self-contained `.exe`. No .NET runtime, no installer. |
@@ -78,7 +79,29 @@ C:\ProgramData\Creamy\Backups\<app id>\
 └── steam_api64_YYYYMMDD-HHMMSS.dll  ← optional extra copy, made by the Backups button
 ```
 
-SmokeAPI loads the original DLL and answers Steam's ownership questions itself. Nothing is downloaded, and no DLC files are installed — this only changes what the game is told you own. If a game doesn't ship its DLC files, they still won't be there.
+SmokeAPI loads the original DLL and answers Steam's ownership questions itself. Nothing is downloaded, and no DLC files are installed — this only changes what the game is told you own.
+
+## Why some DLCs don't appear
+
+This is the one thing an unlocker cannot do for you. **An unlocker answers "do I own this DLC?" — it does not install the DLC files.** Depending on the game, that is enough or it isn't:
+
+| How the game ships its DLC | Result |
+|---|---|
+| DLC files are inside the base install (many older games) | ✅ Works immediately |
+| Game downloads DLC from its own servers once ownership is reported | ✅ Usually works — the game fetches it |
+| Each DLC is a separate Steam depot (Beat Saber, most modern games) | ❌ Shows as owned, but the files are missing |
+
+In the third case Steam only downloads that depot for owners, so the game has nothing to load. Creamy cannot invent those files.
+
+Select the game and click **DLC files** for the same explanation plus links for that game:
+
+![DLC files help](docs/dlc-help.png)
+
+Your options there:
+
+1. **Buy the DLC** — the only reliable way to get the official content.
+2. **Use community content** — for Beat Saber, that's BeatSaver maps with BSManager or ModAssistant.
+3. **Advanced:** download the DLC's depot through the Steam console (`download_depot <dlc_app_id> <depot_id>`, IDs on SteamDB, files land in `steamapps\content\`) and copy them into the game folder. Works for some games and is refused for others.
 
 ## Safety rules
 
@@ -133,3 +156,5 @@ GPL-3.0. See [LICENSE](LICENSE). Creamy is distributed under the same license as
 Para desfazer, selecione o jogo e clique em **Uninstall selected**. Use apenas em jogos offline / single-player — nunca em jogos com anti-cheat ou multiplayer.
 
 **Backups:** selecione o jogo e clique em **Backups → Create backup** para guardar uma cópia do DLL original em `C:\ProgramData\Creamy\Backups\`. **Restore selected** devolve essa cópia e remove o unlocker.
+
+**DLC não aparece?** O unlocker só diz ao jogo que você possui a DLC; ele não instala os arquivos. Em muitos jogos modernos (Beat Saber incluído) cada DLC fica em um depot separado da Steam, e a Steam só baixa esse depot para quem comprou. Selecione o jogo e clique em **DLC files** para ver as opções.

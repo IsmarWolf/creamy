@@ -12,6 +12,7 @@ internal sealed class MainForm : Form
     private readonly Button _uninstallButton = new();
     private readonly Button _folderButton = new();
     private readonly Button _backupButton = new();
+    private readonly Button _dlcButton = new();
     private readonly Label _status = new();
     private List<GameEntry> _allGames = [];
     private bool _busy;
@@ -168,17 +169,20 @@ internal sealed class MainForm : Form
         _status.Padding = new Padding(20, 0, 0, 0);
         _status.AutoEllipsis = true;
 
-        ConfigureButton(_installButton, "Install selected", true);
+        ConfigureButton(_installButton, "Install", true);
         _installButton.Click += async (_, _) => await InstallSelectedAsync();
 
-        ConfigureButton(_uninstallButton, "Uninstall selected", false);
+        ConfigureButton(_uninstallButton, "Uninstall", false);
         _uninstallButton.Click += async (_, _) => await UninstallSelectedAsync();
 
-        ConfigureButton(_folderButton, "Open folder", false);
+        ConfigureButton(_folderButton, "Folder", false);
         _folderButton.Click += (_, _) => OpenFolder();
 
         ConfigureButton(_backupButton, "Backups", false);
         _backupButton.Click += (_, _) => OpenBackups();
+
+        ConfigureButton(_dlcButton, "DLC files", false);
+        _dlcButton.Click += (_, _) => OpenDlcHelp();
 
         ConfigureButton(_refreshButton, "Refresh", false);
         _refreshButton.Click += async (_, _) => await RefreshAsync();
@@ -194,6 +198,7 @@ internal sealed class MainForm : Form
         actions.Controls.Add(_installButton);
         actions.Controls.Add(_uninstallButton);
         actions.Controls.Add(_backupButton);
+        actions.Controls.Add(_dlcButton);
         actions.Controls.Add(_folderButton);
         actions.Controls.Add(_refreshButton);
 
@@ -282,8 +287,8 @@ internal sealed class MainForm : Form
 
         int installed = _allGames.Count(game => game.Installed);
         _status.Text = visible.Count == _allGames.Count
-            ? $"{_allGames.Count} game(s) found - {installed} installed."
-            : $"Showing {visible.Count} of {_allGames.Count} - {installed} installed.";
+            ? $"{_allGames.Count} games, {installed} installed."
+            : $"{visible.Count} of {_allGames.Count} shown, {installed} installed.";
     }
 
     private async Task InstallSelectedAsync()
@@ -372,6 +377,20 @@ internal sealed class MainForm : Form
         using BackupForm form = new(selected[0]);
         if (form.ShowDialog(this) == DialogResult.OK)
             _ = RefreshAsync();
+    }
+
+    private void OpenDlcHelp()
+    {
+        List<GameEntry> selected = SelectedGames();
+        if (selected.Count != 1)
+        {
+            MessageBox.Show(this, "Select one game to see why its DLC may not appear.", "Creamy",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        using DlcHelpForm form = new(selected[0]);
+        form.ShowDialog(this);
     }
 
     private async Task ApplyAsync(List<GameEntry> targets, Action<string, bool> action, string verb)

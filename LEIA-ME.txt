@@ -1,4 +1,4 @@
-CREAMY v1.1.0
+CREAMY v1.1.1
 =============
 
 Um instalador de DLC para jogos Steam offline. Dois cliques, nada mais.
@@ -17,14 +17,14 @@ COMO USAR / HOW TO USE
 3. Escolha o jogo na lista.
    Pick your game in the list.
 
-4. Clique em "Install selected" e confirme.
-   Click "Install selected" and confirm.
+4. Clique em "Install" e confirme.
+   Click "Install" and confirm.
 
 5. Abra o jogo.
    Launch the game.
 
-Para desfazer: selecione o jogo e clique em "Uninstall selected".
-To undo: select the game and click "Uninstall selected".
+Para desfazer: selecione o jogo e clique em "Uninstall".
+To undo: select the game and click "Uninstall".
 
 BACKUP (OPCIONAL / OPTIONAL)
 ----------------------------
@@ -35,6 +35,17 @@ the original file. "Restore selected" puts it back.
 
 As copias ficam em C:\ProgramData\Creamy\Backups\
 Copies are stored in C:\ProgramData\Creamy\Backups\
+
+DLC NAO APARECE? / DLC NOT SHOWING?
+-----------------------------------
+O unlocker so diz ao jogo que voce possui a DLC. Ele nao instala os
+arquivos: em muitos jogos (Beat Saber incluido) a DLC fica em um depot
+separado, e a Steam so baixa para quem comprou.
+Selecione o jogo e clique em "DLC files" para ver as opcoes.
+The unlocker only tells the game you own the DLC. It does not install
+the files: many games (Beat Saber included) keep DLC in a separate
+depot, and Steam only downloads it for owners.
+Select the game and click "DLC files" for the options.
 
 REGRAS / RULES
 --------------

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.1 — 2026-12-05
+
+### Added
+
+- **DLC files** button: explains that an unlocker only reports ownership and does not install DLC content, with the three cases (files in the base install, downloaded by the game, separate Steam depot). Includes a **SteamDB DLC list** link for the selected game, an **Open Steam console** button, and a copyable `download_depot` template.
+
+### Changed
+
+- Footer buttons shortened to **Install**, **Uninstall**, **Folder**, **DLC files**, **Backups**, **Refresh** so they fit without wrapping, and the status line is more compact.
+
 ## 1.1.0 — 2026-12-04
 
 ### Added
