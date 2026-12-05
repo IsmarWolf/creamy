@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2 — 2026-12-05
+
+### Changed
+
+- **DLC files** help is written for any game now: no game-specific examples, just the general rule (buy it, use community content where supported, or import the depot manually).
+
 ## 1.1.1 — 2026-12-05
 
 ### Added

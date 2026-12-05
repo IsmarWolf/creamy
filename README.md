@@ -89,7 +89,7 @@ This is the one thing an unlocker cannot do for you. **An unlocker answers "do I
 |---|---|
 | DLC files are inside the base install (many older games) | ✅ Works immediately |
 | Game downloads DLC from its own servers once ownership is reported | ✅ Usually works — the game fetches it |
-| Each DLC is a separate Steam depot (Beat Saber, most modern games) | ❌ Shows as owned, but the files are missing |
+| Each DLC is a separate Steam depot (most modern games) | ❌ Shows as owned, but the files are missing |
 
 In the third case Steam only downloads that depot for owners, so the game has nothing to load. Creamy cannot invent those files.
 
@@ -100,7 +100,7 @@ Select the game and click **DLC files** for the same explanation plus links for 
 Your options there:
 
 1. **Buy the DLC** — the only reliable way to get the official content.
-2. **Use community content** — for Beat Saber, that's BeatSaver maps with BSManager or ModAssistant.
+2. **Use community content** — mods and community maps, when the game supports them.
 3. **Advanced:** download the DLC's depot through the Steam console (`download_depot <dlc_app_id> <depot_id>`, IDs on SteamDB, files land in `steamapps\content\`) and copy them into the game folder. Works for some games and is refused for others.
 
 ## Safety rules
@@ -157,4 +157,4 @@ Para desfazer, selecione o jogo e clique em **Uninstall selected**. Use apenas e
 
 **Backups:** selecione o jogo e clique em **Backups → Create backup** para guardar uma cópia do DLL original em `C:\ProgramData\Creamy\Backups\`. **Restore selected** devolve essa cópia e remove o unlocker.
 
-**DLC não aparece?** O unlocker só diz ao jogo que você possui a DLC; ele não instala os arquivos. Em muitos jogos modernos (Beat Saber incluído) cada DLC fica em um depot separado da Steam, e a Steam só baixa esse depot para quem comprou. Selecione o jogo e clique em **DLC files** para ver as opções.
+**DLC não aparece?** O unlocker só diz ao jogo que você possui a DLC; ele não instala os arquivos. Em muitos jogos modernos cada DLC fica em um depot separado da Steam, e a Steam só baixa esse depot para quem comprou. Selecione o jogo e clique em **DLC files** para ver as opções.

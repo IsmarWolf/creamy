@@ -70,13 +70,13 @@ internal sealed class DlcHelpForm : Form
                 "Many older games ship all their DLC inside the base install, so unlocking is enough. Some games " +
                 "download DLC from their own servers once ownership is reported, and those usually work too." +
                 Environment.NewLine + Environment.NewLine +
-                "But many modern games - Beat Saber included - keep each DLC in a separate Steam depot. Steam " +
+                "But many modern games keep each DLC in a separate Steam depot. Steam " +
                 "only downloads that depot for owners, so the game reports the DLC as owned but has no files to " +
                 "load. Creamy cannot invent those files." +
                 Environment.NewLine + Environment.NewLine +
                 "What you can do:" + Environment.NewLine +
                 "  -  Buy the DLC. That is the only reliable way to get the official content." + Environment.NewLine +
-                "  -  Use community maps (for Beat Saber: BeatSaver with BSManager or ModAssistant)." + Environment.NewLine +
+                "  -  Use community content when the game supports mods and community maps." + Environment.NewLine +
                 "  -  Advanced: download the DLC's depot with the Steam console, then copy it in."
         }, 0, 1);
 
