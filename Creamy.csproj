@@ -10,7 +10,7 @@
         <LangVersion>latest</LangVersion>
         <Platforms>AnyCPU</Platforms>
         <EnableWindowsTargeting>true</EnableWindowsTargeting>
-        <Version>1.1.2</Version>
+        <Version>1.1.3</Version>
         <Product>Creamy</Product>
         <Description>Two-click DLC unlocker for offline Steam games</Description>
         <Company>IsmarWolf</Company>

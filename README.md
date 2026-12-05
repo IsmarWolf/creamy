@@ -101,7 +101,7 @@ Your options there:
 
 1. **Buy the DLC** — the only reliable way to get the official content.
 2. **Use community content** — mods and community maps, when the game supports them.
-3. **Advanced:** download the DLC's depot through the Steam console (`download_depot <dlc_app_id> <depot_id>`, IDs on SteamDB, files land in `steamapps\content\`) and copy them into the game folder. Works for some games and is refused for others.
+3. **Advanced, usually refused:** try the Steam console (`download_depot <dlc_app_id> <depot_id>`, IDs on SteamDB). Steam license-checks most DLC depots now, so expect `missing license for depot` — it only works for games whose depots aren't checked.
 
 ## Safety rules
 

@@ -77,7 +77,7 @@ internal sealed class DlcHelpForm : Form
                 "What you can do:" + Environment.NewLine +
                 "  -  Buy the DLC. That is the only reliable way to get the official content." + Environment.NewLine +
                 "  -  Use community content when the game supports mods and community maps." + Environment.NewLine +
-                "  -  Advanced: download the DLC's depot with the Steam console, then copy it in."
+                "  -  Advanced: the Steam console can fetch depots, but most are license-checked."
         }, 0, 1);
 
         TableLayoutPanel commandRow = new()
@@ -124,7 +124,7 @@ internal sealed class DlcHelpForm : Form
             AutoSize = false,
             ForeColor = Color.FromArgb(150, 156, 172),
             AutoEllipsis = true,
-            Text = "Find the DLC's app and depot IDs on SteamDB. Steam may refuse a depot you don't own."
+            Text = "Steam returns \"missing license for depot\" for DLC you don't own, so this rarely works."
         }, 0, 3);
 
         Button steamDb = MakeButton("SteamDB DLC list", true);

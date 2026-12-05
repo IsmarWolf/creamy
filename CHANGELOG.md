@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3 — 2026-12-05
+
+### Changed
+
+- **DLC files** no longer presents the Steam console as a workaround. Steam license-checks most DLC depots now, so the window says so and names the exact failure (`missing license for depot`). Buying the DLC or using community content are the only options for those games.
+
 ## 1.1.2 — 2026-12-05
 
 ### Changed
