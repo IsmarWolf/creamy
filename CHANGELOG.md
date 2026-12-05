@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.4 — 2026-12-05
+
+### Fixed
+
+- **Install could target the wrong `steam_api64.dll`.** Games that bundle a launcher or updater with its own Steamworks copy (for example Yunyun Syndrome's `launcher\` folder) could get SmokeAPI applied to the helper instead of the game. The scanner now checks every match and prefers the copy the game actually loads: Unity's `<Game>_Data\Plugins` folder wins, bundled launcher/tool folders lose, and shallower paths win ties.
+
 ## 1.1.3 — 2026-12-05
 
 ### Changed

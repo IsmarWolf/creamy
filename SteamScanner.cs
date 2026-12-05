@@ -19,6 +19,13 @@ internal static class SteamScanner
         "redist", "support", "crash", "anticheat", "battleye", "easyanticheat", "mono", "mods"
     ];
 
+    // Top-level folders that usually belong to a bundled launcher/updater, not the game itself.
+    // Their steam_api DLL belongs to that helper process, so it ranks below the game's own copy.
+    private static readonly string[] BundledToolTokens =
+    [
+        "launcher", "updater", "tools", "utilities", "redistributable", "_commonredist"
+    ];
+
     public static List<GameEntry> Scan()
     {
         List<GameEntry> games = [];
@@ -128,10 +135,26 @@ internal static class SteamScanner
 
         foreach ((string file, bool is64) in candidates)
         {
-            string direct = Path.Combine(gameDir, file);
-            if (File.Exists(direct))
-                return (gameDir, is64);
+            string? best = FindBestDll(gameDir, file);
+            if (best is not null)
+                return (Path.GetDirectoryName(best), is64);
         }
+
+        return (null, false);
+    }
+
+    /// <summary>
+    /// Picks the Steamworks DLL the game actually loads. Enumeration order is arbitrary, so every
+    /// match is scored: Unity's &lt;Game&gt;_Data\Plugins copy wins, copies inside bundled
+    /// launcher/tool folders lose, and shallower paths beat deeper ones.
+    /// </summary>
+    private static string? FindBestDll(string gameDir, string file)
+    {
+        List<string> matches = [];
+
+        string direct = Path.Combine(gameDir, file);
+        if (File.Exists(direct))
+            matches.Add(direct);
 
         EnumerationOptions options = new()
         {
@@ -141,25 +164,37 @@ internal static class SteamScanner
             AttributesToSkip = FileAttributes.ReparsePoint
         };
 
-        foreach ((string file, bool is64) in candidates)
+        try
         {
-            try
-            {
-                foreach (string path in Directory.EnumerateFiles(gameDir, file, options))
-                {
-                    string relative = Path.GetRelativePath(gameDir, path).ToLowerInvariant();
-                    if (ExcludedTokens.Any(token => relative.Contains(token)))
-                        continue;
-                    return (Path.GetDirectoryName(path), is64);
-                }
-            }
-            catch
-            {
-                // Keep looking with the next candidate.
-            }
+            matches.AddRange(Directory.EnumerateFiles(gameDir, file, options));
+        }
+        catch
+        {
+            // Keep whatever was found at the root.
         }
 
-        return (null, false);
+        return matches
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Where(path => !ExcludedTokens.Any(token =>
+                Path.GetRelativePath(gameDir, path).ToLowerInvariant().Contains(token)))
+            .OrderBy(path => Score(gameDir, path))
+            .ThenBy(path => path, StringComparer.OrdinalIgnoreCase)
+            .FirstOrDefault();
+    }
+
+    private static int Score(string gameDir, string dllPath)
+    {
+        string relative = Path.GetRelativePath(gameDir, dllPath).ToLowerInvariant();
+        int score = relative.Count(c => c is '\\' or '/');
+
+        if (relative.Contains("_data\\plugins") || relative.Contains("_data/plugins"))
+            score -= 1000;
+
+        string top = relative.Split('\\', '/')[0];
+        if (BundledToolTokens.Contains(top))
+            score += 500;
+
+        return score;
     }
 
     private static string? Field(string text, string key)
